@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>KOVAI KAVAL - Official Tamil Nadu Police Citizen App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================================================
+       SCREEN 1: SPLASH SCREEN (Official Cold Launch)
+  ======================================================== -->
+  <div id="screenSplash" class="app-screen active">
+    <div class="splash-emblem-wrap">
+      <img src="seal.png" alt="TN Police Emblem" />
+    </div>
+    <h1 id="splashTitleText" class="splash-title-text">KOVAI KAVAL</h1>
+    <p id="splashSubText" class="splash-sub-text">கோவை மாநகர காவல் துறை • வாய்மையே வெல்லும்</p>
+    <div class="splash-loader-bar">
+      <div class="splash-loader-progress"></div>
+    </div>
+    <p id="splashTagline" style="color: rgba(255,255,255,0.6); font-size: 11px; margin-top: 14px; font-weight: 600;">Official Citizen Safety &amp; Emergency Dispatch</p>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 2: ONBOARDING SCREEN (3 Interactive Slides)
+  ======================================================== -->
+  <div id="screenOnboarding" class="app-screen">
+    <div class="onboard-top">
+      <div class="home-brand-left">
+        <div class="home-seal-logo"><img src="seal.png" alt="Seal" /></div>
+        <span id="onboardBrandText" style="font-size: 14px; font-weight: 900; color: #000666;">KOVAI KAVAL</span>
+      </div>
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="onboard-slide-content" id="onboardSlideContainer">
+      <div class="onboard-illustration-box">
+        <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <circle cx="12" cy="11" r="3"/>
+        </svg>
+      </div>
+      <h2 class="onboard-slide-title" id="onboardTitle">Instant 24/7 Police SOS &amp; Dispatch</h2>
+      <p class="onboard-slide-desc" id="onboardDesc">One-touch GPS emergency beacon connects instantly with nearest patrol units and control room dispatchers.</p>
+    </div>
+
+    <div>
+      <div class="onboard-dots-row">
+        <div class="onboard-dot active" id="dot0"></div>
+        <div class="onboard-dot" id="dot1"></div>
+        <div class="onboard-dot" id="dot2"></div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="service-submit-btn" style="flex: 1;" onclick="nextOnboardSlide()" id="btnOnboardNext">Continue</button>
+        <button class="btn-action-secondary" style="padding: 0 18px;" onclick="goToLoginScreen()" id="btnOnboardSkip">Skip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 3: LOGIN / AUTHENTICATION SCREEN
+  ======================================================== -->
+    <!-- ========================================================
+       SCREEN 3: LOGIN SCREEN (Matching Login with nuber.svg)
+  ======================================================== -->
+  <div id="screenLogin" class="app-screen">
+    <div class="auth-screen-container">
+      <div style="width: 100%; display: flex; justify-content: flex-end; margin-bottom: -10px;" id="loginLangPill">
+        
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+      </div>
+      <div class="auth-seal-wrap">
+        <img src="seal.png" alt="TN Police Emblem" />
+      </div>
+
+      <span class="auth-welcome-tag" id="txtAuthWelcome">WELCOME TO</span>
+      <h1 class="auth-brand-title" id="txtAuthBrand" style="color: #00288E; font-size: 28px; font-weight: 900; margin: 0 0 2px 0;">KOVAI KAVAL</h1>
+      <span class="auth-welcome-tag" id="txtAuthOfficialOf" style="font-size: 10.5px; letter-spacing: 1.5px; margin-top: 2px;">OFFICIAL APP OF</span>
+      <p class="auth-brand-sub" id="txtAuthDept" style="color: #00288E; font-size: 13.5px; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 24px;">COIMBATORE CITY POLICE</p>
+
+      <div style="width: 100%; margin-bottom: 6px;">
+        <label style="font-size: 12px; font-weight: 800; color: #00288E;" id="lblMobileNumber">Enter 10-digit Mobile Number</label>
+      </div>
+
+      <div class="auth-input-box-wrap" style="border: 1.5px solid #00288E; border-radius: 8px; margin-bottom: 20px;">
+        <div class="auth-country-code" style="background: #EAF4FF; color: #00288E; border-right: 1.5px solid #00288E; padding: 14px 18px; font-weight: 900;">+91</div>
+        <input type="tel" id="inputLoginPhone" class="auth-phone-input" style="background: #F6F9FF; font-size: 15px; font-weight: 700; color: #0F172A;" placeholder="Enter 10-digit Mobile Number" value="9876543210" maxlength="10" />
+      </div>
+
+      <button class="auth-pill-action-btn" id="btnSendOtp" onclick="handleSendOtpAction()" style="background: #00288E; height: 56px; border-radius: 28px; box-shadow: 0 4px 14px rgba(0, 40, 142, 0.35);">
+        <span id="txtBtnSendOtp">SEND OTP</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <div style="text-align: center; margin: 8px 0 12px 0;">
+        <span id="txtOrInstant" style="font-size: 11px; color: #94A3B8;">— or instant access —</span>
+      </div>
+
+      <button class="profile-action-btn-outline" style="width: 100%; max-width: 320px; justify-content: center; border-color: #00288E; color: #00288E;" onclick="quickDemoLogin()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span id="btnQuickLoginText">Instant Login as Seshan R</span>
+      </button>
+
+      <div class="auth-terms-footer" id="txtAuthTermsFooter">
+        <span id="txtAuthAgreeText">By continuing, you agree to our</span>
+        <a onclick="openTermsModal()" id="linkTermsCond">Terms &amp; Conditions</a>
+        <span id="txtAuthAndText">and</span>
+        <a onclick="openPrivacyModal()" id="linkPrivacyPolicy">Privacy Policy</a>.
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 3B: OTP VERIFICATION SCREEN (Matching login otp.svg)
+  ======================================================== -->
+  <div id="screenOtp" class="app-screen">
+    <div class="auth-screen-container">
+      <div style="width: 100%; display: flex; justify-content: flex-end; margin-bottom: -10px;" id="otpLangPill">
+        
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+      </div>
+      <div class="auth-seal-wrap">
+        <img src="seal.png" alt="TN Police Emblem" />
+      </div>
+
+      <span class="auth-welcome-tag" id="txtOtpTag">VERIFICATION</span>
+      <h2 class="auth-brand-title" style="font-size: 22px;" id="txtOtpTitle">Enter OTP Code</h2>
+      <p class="auth-brand-sub" id="txtOtpSub">Code sent to +91 98765 43210</p>
+
+      <div class="auth-otp-box-wrap">
+        <input type="number" class="auth-otp-digit" id="otp1" maxlength="1" value="4" oninput="if(this.value) document.getElementById('otp2').focus()" />
+        <input type="number" class="auth-otp-digit" id="otp2" maxlength="1" value="9" oninput="if(this.value) document.getElementById('otp3').focus()" />
+        <input type="number" class="auth-otp-digit" id="otp3" maxlength="1" value="2" oninput="if(this.value) document.getElementById('otp4').focus()" />
+        <input type="number" class="auth-otp-digit" id="otp4" maxlength="1" value="1" oninput="if(this.value) document.getElementById('btnVerifyOtp').focus()" />
+      </div>
+
+      <button class="auth-pill-action-btn" id="btnVerifyOtp" onclick="handleVerifyOtpAction()">
+        <span id="txtBtnVerifyOtp">VERIFY &amp; PROCEED</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <a class="auth-secondary-link" id="linkChangePhone" onclick="goToLoginScreen()">Change Mobile Number</a>
+      <p style="font-size: 11.5px; color: #64748B; margin-top: 10px;" id="txtOtpResendTimer">Resend OTP in <span style="font-weight: 800; color: #000666;">28s</span></p>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 3C: CITIZEN DETAILS ENTRY (Matching login otp-1.svg)
+  ======================================================== -->
+  <div id="screenCitizenDetails" class="app-screen">
+    <div class="services-topbar">
+      <div class="topbar-left-group">
+        <div class="home-seal-logo"><img src="seal.png" alt="Seal" /></div>
+        <h2 class="topbar-header-title" id="detailsHeaderTitle">Citizen Registration</h2>
+      </div>
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="home-content-body">
+      <div class="details-entry-card">
+        <div class="section-title-wrap">
+          <div class="gold-accent-bar"></div>
+          <h3 class="section-heading-text" id="detailsSecTitle">Personal &amp; Residential Details</h3>
+        </div>
+        <p style="font-size: 11.5px; color: #64748B; margin-top: -4px;" id="detailsSecSub">
+          Please confirm your details for emergency response &amp; official police dispatch.
+        </p>
+
+        <!-- 1. Full Name -->
+        <div class="service-input-group">
+          <label class="service-input-label" id="lblRegFullName">Full Name (as per Aadhaar) *</label>
+          <input type="text" id="regFullName" class="service-text-input" placeholder="e.g. Seshan R" value="Seshan R" />
+        </div>
+
+        <!-- 2. Mobile Number -->
+        <div class="service-input-group">
+          <label class="service-input-label" id="lblRegMobile">Registered Mobile Number *</label>
+          <input type="tel" id="regMobile" class="service-text-input" placeholder="+91 98765 43210" value="+91 98765 43210" readonly style="background: #F1F5F9;" />
+        </div>
+
+        <!-- 3. Date of Birth & Blood Group -->
+        <div class="service-input-row-2col">
+          <div class="service-input-group">
+            <label class="service-input-label" id="lblRegDob">Date of Birth *</label>
+            <input type="text" id="regDob" class="service-text-input" placeholder="DD/MM/YYYY" value="14/06/1998" />
+          </div>
+          <div class="service-input-group">
+            <label class="service-input-label" id="lblRegBlood">Blood Group *</label>
+            <select id="regBlood" class="service-select-input">
+              <option id="optRegBloodOpos" value="O+">O+ Positive</option>
+              <option id="optRegBloodApos" value="A+">A+ Positive</option>
+              <option id="optRegBloodBpos" value="B+">B+ Positive</option>
+              <option id="optRegBloodABpos" value="AB+">AB+ Positive</option>
+              <option id="optRegBloodOneg" value="O-">O- Negative</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4. Gender -->
+        <div class="service-input-group">
+          <label class="service-input-label" id="lblRegGender">Gender *</label>
+          <div class="details-radio-group">
+            <label class="details-radio-label">
+              <input type="radio" name="regGender" value="male" checked />
+              <span id="lblGenderMale">Male</span>
+            </label>
+            <label class="details-radio-label">
+              <input type="radio" name="regGender" value="female" />
+              <span id="lblGenderFemale">Female</span>
+            </label>
+            <label class="details-radio-label">
+              <input type="radio" name="regGender" value="other" />
+              <span id="lblGenderOther">Other</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 5. Permanent Address -->
+        <div class="service-input-group">
+          <label class="service-input-label" id="lblRegAddress">Permanent Residential Address *</label>
+          <textarea id="regAddress" class="service-textarea" rows="3" placeholder="Door No, Street Name, Area, Coimbatore">124 Heritage Lane, Gandhipuram, Coimbatore</textarea>
+        </div>
+
+        <!-- 6. Emergency Contact -->
+        <div class="service-input-row-2col">
+          <div class="service-input-group">
+            <label class="service-input-label" id="lblRegEmergName">Emergency Contact *</label>
+            <input type="text" id="regEmergName" class="service-text-input" placeholder="e.g. Father" value="Father" />
+          </div>
+          <div class="service-input-group">
+            <label class="service-input-label" id="lblRegEmergPhone">Emergency Phone *</label>
+            <input type="tel" id="regEmergPhone" class="service-text-input" placeholder="94432 11002" value="9443211002" />
+          </div>
+        </div>
+
+        <!-- 7. Document Upload Box -->
+        <div class="service-input-group">
+          <label class="service-input-label" id="lblRegUpload">Upload Aadhaar / Govt ID Proof (Optional)</label>
+          <div class="details-upload-box" onclick="showToast(currentLang === 'ta' ? 'ஆவணம் வெற்றிகரமாக தேர்ந்தெடுக்கப்பட்டது' : 'Document attached: aadhaar_verified.pdf')">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span style="font-size: 12px; font-weight: 800; color: #000666;" id="txtUploadTitle">Tap to Upload Aadhaar / Driving License</span>
+            <span id="txtUploadSub" style="font-size: 10.5px; color: #64748B;">Supports PDF, JPG, PNG (Max 5MB)</span>
+          </div>
+        </div>
+
+        <!-- 8. Declaration Checkbox -->
+        <div class="service-declaration-card">
+          <label class="service-checkbox-label">
+            <input type="checkbox" id="regDeclare" checked />
+            <span style="font-size: 11px; color: #92400E; font-weight: 600;" id="txtRegDeclaration">
+              I hereby declare that all information provided is accurate and authentic for police verification.
+            </span>
+          </label>
+        </div>
+
+        <!-- 9. Submit Button -->
+        <button class="service-submit-btn" id="btnSaveCitizenDetails" onclick="handleSaveCitizenDetailsAction()">
+          <span id="txtBtnSaveDetails">SAVE &amp; PROCEED TO HOME</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 4: HOME SCREEN (Older Style with Search & Seal)
+  ======================================================== -->
+    <!-- ========================================================
+       SCREEN 4: HOME SCREEN (Exact Reference Design Match)
+  ======================================================== -->
+  <div id="screenHome" class="app-screen">
+    <div class="home-topbar">
+      <div class="home-brand-left">
+        <div class="home-seal-logo"><img src="seal.png" alt="TN Police Emblem" /></div>
+        <div class="home-brand-text-col">
+          <h2 id="homeBrandTitle" class="home-brand-title">KOVAI KAVAL</h2>
+          <span id="homeBrandTamil" class="home-brand-tamil">கோவை காவல்</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <div id="serverConnectionPill" class="server-status-pill" onclick="openServerSettingsModal()" title="Central Backend Connection (Click to configure IP)">
+          <span class="status-dot"></span>
+          <span id="serverStatusText">Online</span>
+        </div>
+        <div class="lang-switcher-pill">
+          <button class="lang-btn active" id="btnLangEn" onclick="setAppLanguage('en')">EN</button>
+          <button class="lang-btn" id="btnLangTa" onclick="setAppLanguage('ta')">தமிழ்</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-content-body">
+      <!-- Search Input Bar -->
+      <div class="home-search-box">
+        <span class="home-search-icon" style="margin-right: 8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+        <input type="text" id="homeSearchInput" class="home-search-input" placeholder="Search services, police stations, contacts..." oninput="filterHomeSearch()" />
+      </div>
+
+      <!-- 1. Latest Police Notices Section -->
+      <div>
+        <div class="section-header-row" style="margin-bottom: 8px;">
+          <div class="section-title-wrap">
+            <div class="gold-accent-bar"></div>
+            <h3 class="section-heading-text" id="homeLatestNewsTitle">LATEST POLICE NOTICES</h3>
+          </div>
+          <a class="section-view-all-link" id="homeViewAllNewsLink" onclick="openLatestNewsScreen()">View All</a>
+        </div>
+
+        <div class="home-news-scroller">
+          <!-- Card 1: Traffic Advisory -->
+          <div class="news-hcard" onclick="openNewsDetail('news_lawley_traffic')">
+            <span class="news-badge-red" id="hnBadge1">Traffic Advisory</span>
+            <h4 class="news-hcard-title" id="hnTitle1">Avinashi Road Flyover Diversions</h4>
+            <p style="font-size: 11.5px; color: #475569; line-height: 1.35; margin-bottom: 10px;" id="hnDesc1">
+              Traffic diversions in effect near Hope College junction between 10 PM and 5 AM due to pillar construction.
+            </p>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="news-hcard-time" id="hnTime1">Updated 10m ago</span>
+              <span style="font-size: 11px; font-weight: 800; color: #000666;" id="hnReadLink1">Read Official Notice →</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Cyber Alert -->
+          <div class="news-hcard" onclick="openNewsDetail('news_cyber_helpline')">
+            <span class="news-badge-blue" id="hnBadge2">Cyber Alert</span>
+            <h4 class="news-hcard-title" id="hnTitle2">Warning: Fake Elec Scams</h4>
+            <p style="font-size: 11.5px; color: #475569; line-height: 1.35; margin-bottom: 10px;" id="hnDesc2">
+              Do not click unverified links threatening power disconnection. Cyber Cell advisory.
+            </p>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="news-hcard-time" id="hnTime2">Today, 08:30 AM</span>
+              <span style="font-size: 11px; font-weight: 800; color: #000666;" id="hnReadLink2">Read Official Notice →</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Recruitment -->
+          <div class="news-hcard" onclick="openNewsDetail('news_recruitment_2024')">
+            <span class="news-badge-blue" id="hnBadge3">Recruitment</span>
+            <h4 class="news-hcard-title" id="hnTitle3">TNUSRB Physical Test Dates</h4>
+            <p style="font-size: 11.5px; color: #475569; line-height: 1.35; margin-bottom: 10px;" id="hnDesc3">
+              Sub-Inspector &amp; Constable recruitment physical endurance test schedule published.
+            </p>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="news-hcard-time" id="hnTime3">Oct 24, 09:00 AM</span>
+              <span style="font-size: 11px; font-weight: 800; color: #000666;" id="hnReadLink3">Read Official Notice →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Quick Access Section (Exact match to Reference Image) -->
+      <div>
+        <div class="section-header-row" style="margin-bottom: 8px;">
+          <div class="section-title-wrap">
+            <div class="gold-accent-bar"></div>
+            <h3 class="section-heading-text" id="homeQuickAccessTitle">Quick Access</h3>
+          </div>
+        </div>
+
+        <div class="quick-access-card">
+          <div class="quick-access-grid-3col">
+            <!-- 1. Locked Home Info -->
+            <div class="qa-tile-item" onclick="openServiceDetailModal('locked_home')">
+              <div class="qa-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  <circle cx="12" cy="16" r="1.5" fill="#000666"/>
+                </svg>
+              </div>
+              <span class="qa-tile-title" id="qaTitleLocked">Locked<br>Home Info</span>
+            </div>
+
+            <!-- 2. Senior Citizen -->
+            <div class="qa-tile-item" onclick="openServiceDetailModal('senior_citizen')">
+              <div class="qa-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="2.5"/>
+                  <path d="M12 8v7"/>
+                  <path d="M9 11h6"/>
+                  <path d="M10 21l2-6 2 6"/>
+                  <path d="M16 13v8"/>
+                </svg>
+              </div>
+              <span class="qa-tile-title" id="qaTitleSenior">Senior<br>Citizen</span>
+            </div>
+
+            <!-- 3. Lost & Found -->
+            <div class="qa-tile-item" onclick="openServiceDetailModal('lost_found')">
+              <div class="qa-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <circle cx="11.5" cy="14.5" r="2.5"/>
+                  <path d="m13.5 16.5 2.5 2.5"/>
+                </svg>
+              </div>
+              <span class="qa-tile-title" id="qaTitleLost">Lost &amp;<br>Found</span>
+            </div>
+
+            <!-- 4. Women Safety -->
+            <div class="qa-tile-item" onclick="openServiceDetailModal('women_safety')">
+              <div class="qa-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <span class="qa-tile-title" id="qaTitleWomen">Women<br>Safety</span>
+            </div>
+
+            <!-- 5. FIR Status -->
+            <div class="qa-tile-item" onclick="openServiceDetailModal('efir')">
+              <div class="qa-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="9" y1="12" x2="15" y2="12"/>
+                  <line x1="9" y1="16" x2="13" y2="16"/>
+                </svg>
+              </div>
+              <span class="qa-tile-title" id="qaTitleFir">FIR<br>Status</span>
+            </div>
+
+            <!-- 6. View More Pill Button -->
+            <div class="qa-tile-item" onclick="openServicesScreen()" style="justify-content: center;">
+              <button class="qa-view-more-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+                <span id="qaTitleViewMore">View More</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. RECENT ACTIVITY & STATUS Section (Exact match to Reference Image) -->
+      <div>
+        <div class="section-header-row" style="margin-bottom: 8px;">
+          <div class="section-title-wrap">
+            <div class="gold-accent-bar"></div>
+            <h3 class="section-heading-text" id="homeRecentActivityTitle">RECENT ACTIVITY &amp; STATUS</h3>
+          </div>
+        </div>
+
+        <div class="recent-card">
+          <div class="recent-activity-grid-3col">
+            <!-- 1. FIR Status -->
+            <div class="recent-tile-item" onclick="openServiceDetailModal('efir')">
+              <div class="qa-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </div>
+              <span class="recent-tile-title" id="recTitleFir">FIR<br>Status</span>
+            </div>
+
+            <!-- 2. Cyber Complaint -->
+            <div class="recent-tile-item" onclick="openServiceDetailModal('cyber_crime')">
+              <div class="qa-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="4.93" y1="12" x2="19.07" y2="12"/>
+                </svg>
+              </div>
+              <span class="recent-tile-title" id="recTitleCyber">Cyber<br>Complaint</span>
+            </div>
+
+            <!-- 3. Report an Incident -->
+            <div class="recent-tile-item" onclick="openServiceForm('incident_report')">
+              <div class="qa-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                </svg>
+              </div>
+              <span class="recent-tile-title" id="recTitleIncident">Report an<br>Incident</span>
+            </div>
+
+            <!-- 4. Lost & Found -->
+            <div class="recent-tile-item" onclick="openServiceDetailModal('lost_found')">
+              <div class="qa-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </div>
+              <span class="recent-tile-title" id="recTitleLost">Lost &amp;<br>Found</span>
+            </div>
+
+            <!-- 5. Locked Home Info -->
+            <div class="recent-tile-item" onclick="openServiceDetailModal('locked_home')">
+              <div class="qa-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+              <span class="recent-tile-title" id="recTitleLocked">Locked<br>Home Info</span>
+            </div>
+
+            <!-- 6. Incident Report -->
+            <div class="recent-tile-item" onclick="openServiceForm('incident_report')">
+              <div class="qa-icon-box" style="background: rgba(239, 68, 68, 0.12); border: 1.5px solid rgba(239, 68, 68, 0.4);">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <span class="recent-tile-title" id="recTitleIncident" style="color: #991B1B; font-weight: 800;">Incident<br>Report</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Database Submissions & Status Feed -->
+        <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 11.5px; font-weight: 800; color: #000666; letter-spacing: 0.3px;">MY ACTIVE CASES &amp; REQUESTS</span>
+          <button class="live-return-btn" style="padding: 4px 8px; font-size: 10.5px;" onclick="loadCitizenRecentActivity(true)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+        <div id="liveRecentActivityFeed" style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 12px; text-align: center; font-size: 11.5px; color: #64748B;">
+            Loading your active police dossiers from central database...
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Nearby Police Station Section -->
+      <div>
+        <div class="section-header-row" style="margin-bottom: 8px;">
+          <div class="section-title-wrap">
+            <div class="gold-accent-bar"></div>
+            <h3 class="section-heading-text" id="homeNearbyTitle">Nearby Police Station</h3>
+          </div>
+        </div>
+
+        <div class="nearby-station-card">
+          <div class="station-header-row">
+            <div class="station-badge-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#000666" stroke="#000666" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5" fill="#FFFFFF"/></svg>
+            </div>
+            <div>
+              <div class="station-name-text" id="homeStationName">B-1 Bazaar Police Station (Gandhipuram)</div>
+              <div class="station-sub-text" id="homeStationDist">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="homeStationDistText">0.8 km away • Dr. Nanjappa Road</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="station-action-row">
+            <button class="btn-action-primary" onclick="openStationDirections('B-1 Bazaar Police Station Gandhipuram', 'Dr Nanjappa Rd, Coimbatore')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span id="btnHomeDirectionsText">Directions</span>
+            </button>
+            <button class="btn-action-secondary" onclick="callOfficer('B-1 Bazaar Police Station Desk', '04222300100', 'Station Landline')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span id="btnHomeCallDeskText">Call Desk</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 5: CITIZEN SERVICES SCREEN
+  ======================================================== -->
+  <div id="screenServices" class="app-screen">
+    <div class="services-topbar">
+      <div class="topbar-left-group">
+        <button class="topbar-back-btn" onclick="goToHome()">←</button>
+        <h2 class="topbar-header-title" id="servicesHeaderTitle">Services</h2>
+      </div>
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="services-content-body">
+      <div class="services-intro-card">
+        <h3 class="services-intro-title" id="servicesIntroTitle">Citizen Services Directory</h3>
+        <p class="services-intro-desc" id="servicesIntroDesc">Access official Tamil Nadu Police services and resources quickly and securely.</p>
+      </div>
+
+      <div class="track-search-card">
+        <span id="txtTrackAppHeader" style="font-size: 13px; font-weight: 800; color: #000666;">Track Service Application</span>
+        <div class="track-search-row">
+          <input type="text" id="serviceTrackInput" class="track-search-input" placeholder="Enter Token e.g. TN-KVK-2026-LOK-84912" />
+          <button class="btn-track-search" onclick="searchApplicationByToken()" id="btnTrackLookupText">Track</button>
+        </div>
+      </div>
+
+      <div class="services-grid-2col">
+        <div class="service-card-tile" onclick="openServiceDetailModal('locked_home')">
+          <div class="service-tile-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><rect x="9" y="12" width="6" height="7" rx="1"/><path d="M10 12V10a2 2 0 0 1 4 0v2"/></svg>
+          </div>
+          <div class="service-tile-label" id="srvLabelLockedHome">Locked<br>Home Info</div>
+        </div>
+
+        <div class="service-card-tile" onclick="openServiceDetailModal('lost_found')">
+          <div class="service-tile-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="m13.5 16.5 2.5 2.5"/></svg>
+          </div>
+          <div class="service-tile-label" id="srvLabelLostFound">Lost &amp;<br>Found</div>
+        </div>
+
+        <div class="service-card-tile" onclick="openServiceDetailModal('efir')">
+          <div class="service-tile-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 12h6"/><path d="M9 16h4"/><path d="M14 2v6h6"/></svg>
+          </div>
+          <div class="service-tile-label" id="srvLabelFirStatus">FIR<br>Status</div>
+        </div>
+
+        <div class="service-card-tile" onclick="openServiceDetailModal('women_safety')">
+          <div class="service-tile-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          </div>
+          <div class="service-tile-label" id="srvLabelWomenSafety">Women<br>Safety</div>
+        </div>
+
+        <div class="service-card-tile" onclick="openServiceDetailModal('senior_citizen')">
+          <div class="service-tile-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2"/><path d="M18 14v7"/></svg>
+          </div>
+          <div class="service-tile-label" id="srvLabelSeniorCitizen">Senior<br>Citizen</div>
+        </div>
+
+        <div class="service-card-tile" onclick="openServiceDetailModal('track_trip')">
+          <div class="service-tile-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </div>
+          <div class="service-tile-label" id="srvLabelTrackTrip">Track My<br>Trip</div>
+        </div>
+
+        <div class="service-card-tile" onclick="openServiceForm('incident_report')">
+          <div class="service-tile-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <div class="service-tile-label" id="srvLabelComplaintReg" style="color: #991B1B; font-weight: 800;">Incident<br>Report</div>
+        </div>
+
+        <div class="service-card-tile" onclick="openServiceDetailModal('permissions')">
+          <div class="service-tile-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+          </div>
+          <div class="service-tile-label" id="srvLabelPermissions">Permissions</div>
+        </div>
+
+        <div class="service-card-tile" onclick="openServiceForm('incident_report')">
+          <div class="service-tile-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+          </div>
+          <div class="service-tile-label" id="srvLabelIncidentReport" style="color: #991B1B; font-weight: 800;">Incident<br>Report</div>
+        </div>
+
+        <div class="service-card-tile" onclick="openServiceDetailModal('cyber_complaint')">
+          <div class="service-tile-icon-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="service-tile-label" id="srvLabelCyberComplaint">Cyber<br>Complaint</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 6: DYNAMIC SERVICE REQUEST FORM SCREEN
+  ======================================================== -->
+  <div id="screenServiceForm" class="app-screen">
+    <div class="service-form-topbar">
+      <div class="topbar-left-group">
+        <button class="topbar-back-btn" onclick="openServicesScreen()">←</button>
+        <h2 class="topbar-header-title" id="formHeaderTitle">Service Application</h2>
+      </div>
+      <div class="lang-switcher-pill" id="serviceFormLangPill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="services-content-body" id="serviceFormInnerContainer">
+      <!-- Dynamically Populated by renderServiceForm(key) -->
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 7: LATEST NEWS SCREEN (Exact Mockup Match)
+  ======================================================== -->
+  
+  <!-- ========================================================
+       SCREEN 6B: ACTIVE SERVICES & SURVEILLANCE PASSES SCREEN
+  ======================================================== -->
+  <div id="screenActiveServices" class="app-screen">
+    <div class="service-form-topbar">
+      <div class="topbar-left-group">
+        <button class="topbar-back-btn" onclick="openServiceDetailModal('locked_home')">←</button>
+        <h2 class="topbar-header-title" id="activeServicesHeaderTitle">Active Registrations</h2>
+      </div>
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="services-content-body" id="activeServicesContentBody" style="padding-bottom: 140px;">
+      <!-- Intro Banner -->
+      <div class="service-header-banner" style="background: linear-gradient(135deg, #000666 0%, #00288E 100%);">
+        <h3 class="service-header-banner-title" id="txtActiveScreenBannerTitle">Active Police Surveillance Registrations</h3>
+        <p class="service-header-banner-sub" id="txtActiveScreenBannerSub">Track live patrol status, update travel schedule if plans change, or inform police once you reach home safely.</p>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="active-filter-pills-row">
+        <button class="active-filter-pill active" id="pillActiveAll" onclick="filterActivePasses('all')">All (2)</button>
+        <button class="active-filter-pill" id="pillActivePatrol" onclick="filterActivePasses('active')">In Patrol (1)</button>
+        <button class="active-filter-pill" id="pillActiveReturned" onclick="filterActivePasses('returned')">Returned (1)</button>
+        <button class="active-filter-pill" id="pillActiveCancelled" onclick="filterActivePasses('cancelled')">Cancelled (0)</button>
+      </div>
+
+      <!-- Passes Container -->
+      <div id="activePassesCardsList" style="display: flex; flex-direction: column; gap: 12px;">
+        <!-- Dynamically rendered by renderActiveServicesScreen() -->
+      </div>
+
+      <!-- Register New Button -->
+      <button class="service-submit-btn" style="background: #000666; margin-top: 10px;" onclick="openServiceDetailModal('locked_home')" id="btnRegisterNewLockedHome">
+        + Register New Locked Residence
+      </button>
+
+      <!-- Important Police Guidelines -->
+      <div class="police-guideline-card" style="margin-top: 14px; margin-bottom: 20px;">
+        <div class="police-guideline-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="txtActiveScreenGuidelineTitle">Important Police Guidelines</span>
+        </div>
+        <div class="police-guideline-item">
+          <span>• </span>
+          <span id="txtActiveScreenGuideline1">If your travel dates extend or plans change, immediately update the police through this app.</span>
+        </div>
+        <div class="police-guideline-item">
+          <span>• </span>
+          <span id="txtActiveScreenGuideline2">If travel is cancelled or postponed, cancel the request to free jurisdiction patrol units.</span>
+        </div>
+        <div class="police-guideline-item" style="font-weight: 800; color: #92400E;">
+          <span></span>
+          <span id="txtActiveScreenGuideline3">Once you reach home safely, tap "I Have Reached Home" to inform police and end patrol.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- ========================================================
+       SCREEN 7: LATEST NEWS SCREEN (Exact Mockup Match)
+  ======================================================== -->
+  
+  <!-- ========================================================
+       SCREEN: ACTIVE POLICE SURVEILLANCE & REGISTRATIONS
+  ======================================================== -->
+  <div id="screenActiveServices" class="app-screen">
+    <div class="services-topbar">
+      <div class="topbar-left-group">
+        <button class="topbar-back-btn" onclick="openServicesScreen()">←</button>
+        <h2 class="topbar-header-title" id="activeServicesHeaderTitle">Active Registrations</h2>
+      </div>
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="services-content-body">
+      <div class="services-intro-card" style="background: linear-gradient(135deg, #000666 0%, #1e3a8a 100%); color: #FFFFFF; border-radius: 14px; padding: 16px; margin-bottom: 12px;">
+        <h3 class="services-intro-title" id="txtActiveScreenBannerTitle" style="color: #FDC34D; font-size: 15px; margin: 0 0 6px 0;">Active Police Surveillance Registrations</h3>
+        <p class="services-intro-desc" id="txtActiveScreenBannerSub" style="color: rgba(255,255,255,0.9); font-size: 12px; margin: 0; line-height: 1.5;">Track live patrol status, update travel schedule if plans change, or inform police once you reach home safely.</p>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="active-filter-pills-row" style="display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px;">
+        <button type="button" class="active-filter-pill active" id="pillActiveAll" onclick="filterActivePasses('all')">All (0)</button>
+        <button type="button" class="active-filter-pill" id="pillActivePatrol" onclick="filterActivePasses('active')">In Patrol (0)</button>
+        <button type="button" class="active-filter-pill" id="pillActiveReturned" onclick="filterActivePasses('returned')">Returned (0)</button>
+        <button type="button" class="active-filter-pill" id="pillActiveCancelled" onclick="filterActivePasses('cancelled')">Cancelled (0)</button>
+      </div>
+
+      <!-- Active Passes Card List -->
+      <div id="activePassesCardsList" style="display: flex; flex-direction: column; gap: 12px; min-height: 200px;">
+        <!-- Dynamically rendered by renderActiveServicesScreen() -->
+      </div>
+    </div>
+  </div>
+
+  <div id="screenLatestNews" class="app-screen">
+    <div class="latest-news-topbar">
+      <div class="topbar-left-group">
+        <button class="topbar-back-btn" onclick="goToHome()">←</button>
+        <h2 class="topbar-header-title" id="newsHeaderTitle">Latest News</h2>
+      </div>
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="home-content-body">
+      <div class="home-search-box">
+        <input type="text" id="newsSearchInput" class="home-search-input" placeholder="Search services, FIR status, police stations..." oninput="filterNewsList()" />
+        <span class="home-search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000666" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="news-pills-row">
+        <button class="news-pill-btn active" id="fNewsAll" onclick="setNewsCategory('all')">All News</button>
+        <button class="news-pill-btn" id="fNewsAlerts" onclick="setNewsCategory('alerts')">Alerts</button>
+        <button class="news-pill-btn" id="fNewsNotices" onclick="setNewsCategory('notices')">Notices</button>
+        <button class="news-pill-btn" id="fNewsUpdates" onclick="setNewsCategory('updates')">Updates</button>
+      </div>
+
+      <div class="news-vertical-list" id="newsItemsListContainer">
+        <!-- Card 1 -->
+        <div class="news-card-vertical" data-cat="alerts" onclick="openNewsDetail('news_lawley_traffic')">
+          <div class="news-card-top-row">
+            <span class="news-badge-alert">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span id="n1Tag">Alert</span>
+            </span>
+            <span class="news-card-time" id="n1Time">Today, 10:30 AM</span>
+          </div>
+          <h4 class="news-card-vtitle" id="n1Title">Traffic Diversion in Lawley Road area due to civic works.</h4>
+          <p class="news-card-vdesc" id="n1Desc">Commuters are advised to take alternate routes via GP Road or Whites Road. Heavy congestion expected during peak hours.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="news-card-vertical" data-cat="notices" onclick="openNewsDetail('news_cyber_helpline')">
+          <div class="news-card-top-row">
+            <span class="news-badge-notice">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="n2Tag">Public Notice</span>
+            </span>
+            <span class="news-card-time" id="n2Time">Yesterday, 04:15 PM</span>
+          </div>
+          <h4 class="news-card-vtitle" id="n2Title">New Helpline launched for Cyber Security awareness.</h4>
+          <p class="news-card-vdesc" id="n2Desc">Citizens can now dial 1930 for immediate assistance regarding financial cyber frauds and online phishing scams.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="news-card-vertical" data-cat="updates" onclick="openNewsDetail('news_recruitment_2024')">
+          <div class="news-card-top-row">
+            <span class="news-badge-update">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span id="n3Tag">Update</span>
+            </span>
+            <span class="news-card-time" id="n3Time">Oct 24, 09:00 AM</span>
+          </div>
+          <h4 class="news-card-vtitle" id="n3Title">Police Recruitment 2024 - Physical Test Schedule released.</h4>
+          <p class="news-card-vdesc" id="n3Desc">Candidates who cleared the written examination can download their admit cards for the upcoming physical tests starting next week.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="news-card-vertical" data-cat="alerts" onclick="openNewsDetail('news_rain_warning')">
+          <div class="news-card-top-row">
+            <span class="news-badge-alert">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span id="n4Tag">Alert</span>
+            </span>
+            <span class="news-card-time" id="n4Time">Oct 23, 08:45 PM</span>
+          </div>
+          <h4 class="news-card-vtitle" id="n4Title">Heavy Rain Warning for Coimbatore Coastal districts - Stay Safe.</h4>
+          <p class="news-card-vdesc" id="n4Desc">The Meteorological Department has issued a red alert. Citizens are advised not to venture into waterlogged low-lying areas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 8: DEDICATED NEWS DETAIL EXPLANATION PAGE
+  ======================================================== -->
+  <div id="screenNewsDetail" class="app-screen">
+    <div class="latest-news-topbar">
+      <div class="topbar-left-group">
+        <button class="topbar-back-btn" onclick="openLatestNewsScreen()">←</button>
+        <h2 class="topbar-header-title" id="newsDetailHeaderTitle">Official Police Notice</h2>
+      </div>
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="news-detail-content" id="newsDetailInnerContent">
+      <!-- Dynamically Populated -->
+    </div>
+  </div>
+
+    <!-- ========================================================
+       SCREEN 9: DIRECTORY SCREEN (Official Directory)
+  ======================================================== -->
+  <div id="screenDirectory" class="app-screen">
+    <div class="directory-topbar">
+      <div class="topbar-left-group">
+        <button class="topbar-back-btn" onclick="goToHome()">←</button>
+        <h2 class="topbar-header-title" id="dirHeaderTitle">Directory</h2>
+      </div>
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="directory-content-body">
+      <div>
+        <div class="section-header-row" style="margin-bottom: 8px;">
+          <div class="section-title-wrap">
+            <div class="gold-accent-bar"></div>
+            <h3 class="section-heading-text" id="dirSearchSectionTitle">Search Directory</h3>
+          </div>
+        </div>
+        <div class="dir-search-box-row">
+          <span class="dir-search-icon-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="text" id="dirSearchInput" class="dir-search-input-field" placeholder="Search by name, rank, or station..." oninput="filterDirectoryList()" />
+        </div>
+      </div>
+
+      <div>
+        <div class="section-header-row" style="margin-bottom: 8px;">
+          <div class="section-title-wrap">
+            <div class="gold-accent-bar"></div>
+            <h3 class="section-heading-text" id="dirNearbySectionTitle">Nearby Station</h3>
+          </div>
+        </div>
+
+        <div class="dir-nearby-card">
+          <div class="dir-nearby-header">
+            <div class="dir-nearby-badge-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#000666" stroke="#000666" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5" fill="#FFFFFF"/></svg>
+            </div>
+            <div style="flex: 1;">
+              <div class="dir-nearby-name" id="dirStationName">Anna Nagar Police Station (K4)</div>
+              <div class="dir-nearby-dist" id="dirStationDist">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="dirStationDistText">1.2 km away • 2nd Avenue, Anna Nagar</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dir-nearby-btn-row">
+            <button class="btn-dir-action-primary" onclick="openStationDirections('Anna Nagar Police Station (K4)', '2nd Avenue Anna Nagar Coimbatore')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span id="btnDirDirectionsText">Directions</span>
+            </button>
+            <button class="btn-dir-action-secondary" onclick="callOfficer('Anna Nagar Police Station Desk', '04222300102', 'Station Landline')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span id="btnDirCallDeskText">Call Desk</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-header-row" style="margin-bottom: 8px;">
+          <div class="section-title-wrap">
+            <div class="gold-accent-bar"></div>
+            <h3 class="section-heading-text" id="dirOfficersSectionTitle">Officers on Duty</h3>
+          </div>
+          <button class="dir-filter-btn" id="btnDirFilter" onclick="toggleOfficerFilter()">
+            <span id="btnDirFilterText">Filter</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+
+        <div id="dirOfficersListContainer">
+          <!-- Officer 1 -->
+          <div class="dir-officer-item-card" data-duty="duty" data-search="inspector rajesh kumar law order anna nagar k4">
+            <div class="dir-officer-left">
+              <div class="dir-officer-avatar-box">
+                <svg viewBox="0 0 100 100" fill="none"><rect width="100" height="100" fill="#3B82F6" fill-opacity="0.15"/><circle cx="50" cy="38" r="20" fill="#000666"/><path d="M18 90C18 72 32 66 50 66C68 66 82 72 82 90" fill="#000666"/><path d="M42 66L50 74L58 66H42Z" fill="#FDC34D"/></svg>
+              </div>
+              <div class="dir-officer-text-col">
+                <div class="dir-officer-card-name" id="off1Name">Inspector Rajesh Kumar</div>
+                <div class="dir-officer-card-role" id="off1Role">Law &amp; Order • Anna Nagar (K4)</div>
+                <span class="dir-pill-onduty" id="off1Status">ON DUTY</span>
+              </div>
+            </div>
+            <button class="dir-officer-call-btn-gold" onclick="callOfficer('Inspector Rajesh Kumar', '9498110201', 'Inspector Law & Order')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C4A27" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+          </div>
+
+          <!-- Officer 2 -->
+          <div class="dir-officer-item-card" data-duty="duty" data-search="sub-inspector priya m crime branch anna nagar k4">
+            <div class="dir-officer-left">
+              <div class="dir-officer-avatar-box">
+                <svg viewBox="0 0 100 100" fill="none"><rect width="100" height="100" fill="#EC4899" fill-opacity="0.12"/><circle cx="50" cy="38" r="20" fill="#000666"/><path d="M18 90C18 72 32 66 50 66C68 66 82 72 82 90" fill="#000666"/><circle cx="50" cy="38" r="16" fill="#FCE7F3"/></svg>
+              </div>
+              <div class="dir-officer-text-col">
+                <div class="dir-officer-card-name" id="off2Name">Sub-Inspector Priya M.</div>
+                <div class="dir-officer-card-role" id="off2Role">Crime Branch • Anna Nagar (K4)</div>
+                <span class="dir-pill-onduty" id="off2Status">ON DUTY</span>
+              </div>
+            </div>
+            <button class="dir-officer-call-btn-gold" onclick="callOfficer('Sub-Inspector Priya M.', '9498110202', 'Crime Branch SI')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C4A27" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+          </div>
+
+          <!-- Officer 3 -->
+          <div class="dir-officer-item-card" data-duty="incharge" data-search="acp senthil nathan assistant commissioner zone 3 station in-charge">
+            <div class="dir-officer-left">
+              <div class="dir-officer-avatar-box">
+                <svg viewBox="0 0 100 100" fill="none"><rect width="100" height="100" fill="#F59E0B" fill-opacity="0.15"/><circle cx="50" cy="38" r="20" fill="#000666"/><path d="M18 90C18 72 32 66 50 66C68 66 82 72 82 90" fill="#000666"/><path d="M30 68L50 60L70 68V90H30V68Z" fill="#1E3A8A"/><polygon points="50,68 53,74 59,74 54,78 56,84 50,80 44,84 46,78 41,74 47,74" fill="#FDC34D"/></svg>
+              </div>
+              <div class="dir-officer-text-col">
+                <div class="dir-officer-card-name" id="off3Name">ACP Senthil Nathan</div>
+                <div class="dir-officer-card-role" id="off3Role">Assistant Commissioner • Zone 3</div>
+                <span class="dir-pill-incharge" id="off3Status">STATION IN-CHARGE</span>
+              </div>
+            </div>
+            <button class="dir-officer-call-btn-gold" onclick="callOfficer('ACP Senthil Nathan', '9498110203', 'Assistant Commissioner')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C4A27" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+          </div>
+
+          <!-- Officer 4 -->
+          <div class="dir-officer-item-card" data-duty="duty" data-search="inspector k murugan traffic enforcement central circle">
+            <div class="dir-officer-left">
+              <div class="dir-officer-avatar-box">
+                <svg viewBox="0 0 100 100" fill="none"><rect width="100" height="100" fill="#10B981" fill-opacity="0.15"/><circle cx="50" cy="38" r="20" fill="#000666"/><path d="M18 90C18 72 32 66 50 66C68 66 82 72 82 90" fill="#000666"/><path d="M35 68H65V90H35V68Z" fill="#047857"/><circle cx="50" cy="78" r="4" fill="#FFFFFF"/></svg>
+              </div>
+              <div class="dir-officer-text-col">
+                <div class="dir-officer-card-name" id="off4Name">Inspector K. Murugan</div>
+                <div class="dir-officer-card-role" id="off4Role">Traffic Enforcement • Central Circle</div>
+                <span class="dir-pill-onduty" id="off4Status">ON DUTY</span>
+              </div>
+            </div>
+            <button class="dir-officer-call-btn-gold" onclick="callOfficer('Inspector K. Murugan', '9498110204', 'Traffic Inspector')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C4A27" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+          </div>
+
+          <!-- Officer 5 -->
+          <div class="dir-officer-item-card" data-duty="incharge" data-search="dcp g saravanan ips deputy commissioner police law order">
+            <div class="dir-officer-left">
+              <div class="dir-officer-avatar-box">
+                <svg viewBox="0 0 100 100" fill="none"><rect width="100" height="100" fill="#6366F1" fill-opacity="0.15"/><circle cx="50" cy="38" r="20" fill="#000666"/><path d="M18 90C18 72 32 66 50 66C68 66 82 72 82 90" fill="#000666"/><polygon points="50,62 56,74 68,74 58,82 62,94 50,86 38,94 42,82 32,74 44,74" fill="#FDC34D"/></svg>
+              </div>
+              <div class="dir-officer-text-col">
+                <div class="dir-officer-card-name" id="off5Name">DCP G. Saravanan IPS</div>
+                <div class="dir-officer-card-role" id="off5Role">Deputy Commissioner of Police</div>
+                <span class="dir-pill-incharge" id="off5Status">STATION IN-CHARGE</span>
+              </div>
+            </div>
+            <button class="dir-officer-call-btn-gold" onclick="callOfficer('DCP G. Saravanan IPS', '9498110205', 'Deputy Commissioner of Police')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C4A27" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 10: CITIZEN PROFILE VIEW SCREEN
+  ======================================================== -->
+  <div id="screenProfileView" class="app-screen">
+    <div class="profile-topbar">
+      <div class="topbar-left-group">
+        <button class="topbar-back-btn" onclick="goToHome()">←</button>
+        <h2 class="topbar-header-title" id="profHeaderTitle">Citizen Profile</h2>
+      </div>
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="profile-content-body">
+      <div class="profile-hero-card">
+        <div class="profile-avatar-circle" id="profAvatarInitials">SR</div>
+        <div class="profile-info-col">
+          <h3 id="valProfFullName">Seshan R</h3>
+          <p id="valProfMobile">+91 98765 43210</p>
+          <div class="profile-verified-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="txtProfVerified">Aadhaar Verified Citizen</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card-group">
+        <div class="section-title-wrap" style="margin-bottom: 4px;">
+          <div class="gold-accent-bar"></div>
+          <h4 style="font-size: 14px; font-weight: 900; color: #000666;" id="txtPersonalDetailsTitle">Personal Details</h4>
+        </div>
+
+        <div class="profile-field-row">
+          <span class="profile-field-label" id="lblAddress">Permanent Address</span>
+          <span class="profile-field-value" id="valProfAddress">124 Heritage Lane, Gandhipuram, Coimbatore</span>
+        </div>
+        <div class="profile-field-row">
+          <span class="profile-field-label" id="lblDob">Date of Birth / Gender</span>
+          <span class="profile-field-value" id="valProfDobGender">14/06/1998 • Male</span>
+        </div>
+        <div class="profile-field-row">
+          <span class="profile-field-label" id="lblBlood">Blood Group</span>
+          <span class="profile-field-value" id="valProfBlood">O+ Positive</span>
+        </div>
+        <div class="profile-field-row">
+          <span class="profile-field-label" id="lblEmergency">Primary Emergency Contact</span>
+          <span class="profile-field-value" id="valProfEmergName">+91 94432 11002 (Father)</span>
+        </div>
+      </div>
+
+      <button class="service-submit-btn" onclick="openProfileEditScreen()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="margin-right: 6px; vertical-align: middle;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span id="btnEditProfileText">Edit Profile Details</span>
+      </button>
+
+      <button class="profile-action-btn-outline" style="border-color:#DC2626; color:#DC2626;" onclick="logoutCitizen()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span id="btnLogoutText">Restart Walkthrough / Logout</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 11: EDIT CITIZEN PROFILE SCREEN
+  ======================================================== -->
+  <div id="screenProfileEdit" class="app-screen">
+    <div class="profile-topbar">
+      <div class="topbar-left-group">
+        <button class="topbar-back-btn" onclick="openProfileScreen()">←</button>
+        <h2 class="topbar-header-title" id="editProfileHeaderTitle">Edit Profile</h2>
+      </div>
+      <div class="lang-switcher-pill" id="editProfileLangPill">
+        <button class="lang-btn active" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="profile-content-body">
+      <div class="service-card-group">
+        <div class="service-input-group">
+          <label class="service-input-label" id="lblEditName">Full Name *</label>
+          <input type="text" id="inputEditFullName" class="service-text-input" value="Seshan R" />
+        </div>
+        <div class="service-input-group">
+          <label class="service-input-label" id="lblEditPhone">Mobile Phone *</label>
+          <input type="tel" id="inputEditMobile" class="service-text-input" value="+91 98765 43210" />
+        </div>
+        <div class="service-input-group">
+          <label class="service-input-label" id="lblEditAddress">Permanent Residential Address *</label>
+          <input type="text" id="inputEditAddress" class="service-text-input" value="124 Heritage Lane, Gandhipuram, Coimbatore" />
+        </div>
+        <div class="service-input-row-2col">
+          <div class="service-input-group">
+            <label class="service-input-label" id="lblEditBlood">Blood Group</label>
+            <select id="selectEditBlood" class="service-select-input">
+              <option id="optEditBloodApos">A+ Positive</option>
+              <option id="optEditBloodOpos" selected>O+ Positive</option>
+              <option id="optEditBloodBpos">B+ Positive</option>
+              <option id="optEditBloodABpos">AB+ Positive</option>
+            </select>
+          </div>
+          <div class="service-input-group">
+            <label class="service-input-label" id="lblEditGender">Gender</label>
+            <select id="selectEditGender" class="service-select-input">
+              <option id="optEditGenderMale" selected>Male</option>
+              <option id="optEditGenderFemale">Female</option>
+              <option id="optEditGenderOther">Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button class="service-submit-btn" onclick="saveProfileChanges()">
+        <span id="btnSaveProfileText">Save Updated Profile</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       SCREEN 12: ACTIVE EMERGENCY SOS LIVE SCREEN (Clean Home Theme)
+  ======================================================== -->
+  <div id="screenActiveSos" class="app-screen">
+    <!-- Official Navy Topbar (Exact match to Home Page) -->
+    <div class="home-topbar">
+      <div class="home-brand-left">
+        <div class="home-seal-logo"><img src="seal.png" alt="Seal" /></div>
+        <div class="home-brand-text-col">
+          <h2 class="home-brand-title" id="activeSosHeaderTitle">KOVAI KAVAL</h2>
+          <span class="home-brand-tamil" id="activeSosHeaderSub">காவல் அவசர உதவி • நேரலை ரோந்து</span>
+        </div>
+      </div>
+      <div class="lang-switcher-pill">
+        <button class="lang-btn active" id="btnSosLangEn" onclick="setAppLanguage('en')">EN</button>
+        <button class="lang-btn" id="btnSosLangTa" onclick="setAppLanguage('ta')">தமிழ்</button>
+      </div>
+    </div>
+
+    <div class="home-content-body" style="padding-bottom: 90px; gap: 12px;">
+      <!-- 1. CLEAN STATUS & ARRIVAL BANNER (Home Card Style) -->
+      <div style="background: #FFFFFF; border: 1.2px solid #FCA5A5; border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 32px; height: 32px; border-radius: 16px; background: #FEF2F2; display: flex; align-items: center; justify-content: center;">
+              <span style="font-size: 16px;">🚨</span>
+            </div>
+            <div>
+              <h4 style="font-size: 13.5px; font-weight: 800; color: #000666; margin: 0;" id="sosStatusBannerTitle">EMERGENCY SOS ACTIVE</h4>
+              <p style="font-size: 11px; color: #64748B; margin: 1px 0 0 0;" id="sosStatusBannerSub">GPS tracking &amp; 3 patrol units dispatched</p>
+            </div>
+          </div>
+          <span style="background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; display: flex; align-items: center; gap: 4px;" id="sosLivePill">
+            <span style="width: 6px; height: 6px; border-radius: 3px; background: #DC2626; display: inline-block;"></span> LIVE
+          </span>
+        </div>
+
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <span style="font-size: 11px; font-weight: 700; color: #64748B;" id="lblEtaSub">Estimated Patrol Arrival:</span>
+            <div style="font-size: 16px; font-weight: 900; color: #DC2626; margin-top: 1px;" id="sosEtaTitle">2 – 4 Minutes</div>
+          </div>
+          <div style="background: #DCFCE7; color: #166534; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">
+            Sirens Active
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. CITIZEN LIVE LOCATION (Home Card Style) -->
+      <div>
+        <div class="section-title-wrap" style="margin-bottom: 8px;">
+          <div class="gold-accent-bar"></div>
+          <h3 class="section-heading-text" id="lblCitizenLiveLocTitle">YOUR LIVE LOCATION</h3>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1.2px solid #E2E8F0; border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 12.5px; font-weight: 800; color: #000666;" id="txtSosLiveAddress">Dr. Nanjappa Road, Gandhipuram, Coimbatore</span>
+            <span style="font-size: 10px; font-weight: 800; color: #166534; background: #DCFCE7; padding: 2px 6px; border-radius: 5px;">±3.8m</span>
+          </div>
+          <p style="font-size: 11.5px; color: #64748B; margin: 0;" id="txtSosLiveCoords">GPS: 11.0168° N, 76.9558° E • Near Cross Cut Junction</p>
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #94A3B8; margin-top: 2px; border-top: 1px dashed #E2E8F0; padding-top: 6px;">
+            <span id="txtSosIncidentRef">Token: <strong>TN-KVK-SOS-8824</strong></span>
+            <span id="txtSosDispatchTime">Dispatched: <strong>Just Now</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ASSIGNED PATROL OFFICERS SECTION (Home Card Style) -->
+      <div>
+        <div class="section-title-wrap" style="margin-bottom: 8px;">
+          <div class="gold-accent-bar"></div>
+          <h3 class="section-heading-text" id="sosOfficersSectionTitle">ASSIGNED PATROL UNITS (3)</h3>
+        </div>
+
+        <!-- OFFICER 1 -->
+        <div class="officer-card" style="margin-bottom: 10px;">
+          <div class="officer-name-row">
+            <div>
+              <div class="officer-name-text" id="off1Name">SI. S. Murugesan</div>
+              <div class="officer-rank-text" id="off1Rank">Sub-Inspector • PCR-04 Interceptor</div>
+              <div class="officer-station-text" id="off1Station">B-1 Bazaar Police Station (Gandhipuram)</div>
+            </div>
+            <span class="officer-eta-badge eta-primary" id="off1Eta">0.4 km • 2 Mins</span>
+          </div>
+          <div class="officer-vehicle-box">
+            <span class="officer-vehicle-text" id="off1Veh">Patrol Innova (TN 38 G 0492)</span>
+            <span style="font-size: 10.5px; font-weight: 800; color: #DC2626;" id="off1Status">🚨 En Route</span>
+          </div>
+          <button class="officer-call-btn" onclick="callOfficer('SI. S. Murugesan', '9443223001', 'PCR-04 Interceptor')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span id="btnCallOff1">Call SI. S. Murugesan</span>
+          </button>
+        </div>
+
+        <!-- OFFICER 2 -->
+        <div class="officer-card" style="margin-bottom: 10px;">
+          <div class="officer-name-row">
+            <div>
+              <div class="officer-name-text" id="off2Name">HC. K. Vigneshwaran</div>
+              <div class="officer-rank-text" id="off2Rank">Head Constable • PCR-09 Rapid Beat</div>
+              <div class="officer-station-text" id="off2Station">Anna Nagar Beat Patrol Division</div>
+            </div>
+            <span class="officer-eta-badge eta-secondary" id="off2Eta">0.8 km • 3 Mins</span>
+          </div>
+          <div class="officer-vehicle-box">
+            <span class="officer-vehicle-text" id="off2Veh">Royal Enfield Bike (TN 38 G 1104)</span>
+            <span style="font-size: 10.5px; font-weight: 800; color: #2563EB;" id="off2Status">🚓 Approaching</span>
+          </div>
+          <button class="officer-call-btn" onclick="callOfficer('HC. K. Vigneshwaran', '9443223002', 'PCR-09 Rapid Beat')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span id="btnCallOff2">Call HC. K. Vigneshwaran</span>
+          </button>
+        </div>
+
+        <!-- OFFICER 3 -->
+        <div class="officer-card" style="margin-bottom: 10px;">
+          <div class="officer-name-row">
+            <div>
+              <div class="officer-name-text" id="off3Name">Insp. R. Balasubramaniam</div>
+              <div class="officer-rank-text" id="off3Rank">Inspector (SHO) • Station Command</div>
+              <div class="officer-station-text" id="off3Station">B-1 Law &amp; Order Jurisdiction Desk</div>
+            </div>
+            <span class="officer-eta-badge" style="background:#FEF3C7; color:#92400E;" id="off3Eta">1.2 km • 4 Mins</span>
+          </div>
+          <div class="officer-vehicle-box">
+            <span class="officer-vehicle-text" id="off3Veh">Station Scorpio (TN 38 G 0012)</span>
+            <span style="font-size: 10.5px; font-weight: 800; color: #059669;" id="off3Status">🛡️ Backup Unit</span>
+          </div>
+          <button class="officer-call-btn" onclick="callOfficer('Insp. R. Balasubramaniam', '9443223003', 'Station Mobile Command')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span id="btnCallOff3">Call Insp. Balasubramaniam</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. CLEAN EMERGENCY ACTION HUB (Home Card Style) -->
+      <div class="active-sos-hub">
+        <button class="sos-hub-redial-btn" onclick="callOfficer('Police Emergency Control Room', '112', 'Direct 112 Line')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span id="btnSosHubCall112">CALL 112 POLICE CONTROL ROOM</span>
+        </button>
+
+        <button class="sos-hub-cancel-btn" onclick="cancelActiveEmergencySos()">
+          <span id="btnSosHubCancel">Cancel SOS (Mark as Safe)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       FLOATING BOTTOM NAVIGATION BAR (WITH SOS BUTTON)
+  ======================================================== -->
+  <nav class="app-bottom-nav" id="globalBottomNav">
+    <div class="bottom-nav-item active" id="navHome" onclick="goToHome()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span id="navLabelHome">Home</span>
+    </div>
+
+    <div class="bottom-nav-item" id="navServices" onclick="openServicesScreen()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span id="navLabelServices">Services</span>
+    </div>
+
+    <!-- Red Diamond SOS Center Button -->
+    <div class="nav-sos-diamond-container">
+      <div class="nav-sos-diamond-btn" onclick="triggerSos()">
+        <span class="nav-sos-svg">SOS</span>
+      </div>
+    </div>
+
+    <div class="bottom-nav-item" id="navDirectory" onclick="openDirectoryScreen()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span id="navLabelDirectory">Directory</span>
+    </div>
+
+    <div class="bottom-nav-item" id="navProfile" onclick="openProfileScreen()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span id="navLabelProfile">Profile</span>
+    </div>
+  </nav>
+
+  <!-- FLOATING CHATBOT BUBBLE -->
+  <div class="chatbot-floating-bubble" id="botBubble" onclick="openChatbotModal()">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="7" width="18" height="12" rx="3.5"/>
+      <circle cx="8.5" cy="11.5" r="1.2" fill="#FDC34D"/>
+      <circle cx="15.5" cy="11.5" r="1.2" fill="#FDC34D"/>
+      <path d="M10 15c.667.667 1.333 1 2 1s1.333-.333 2-1"/>
+      <path d="M12 2v5"/>
+      <circle cx="12" cy="2" r="1.2" fill="#FDC34D"/>
+      <line x1="1" y1="13" x2="3" y2="13"/>
+      <line x1="21" y1="13" x2="23" y2="13"/>
+    </svg>
+  </div>
+
+  <!-- SOS CONFIRMATION MODAL -->
+  <div id="modalSosConfirm" class="sos-modal-overlay">
+    <div style="display:flex; flex-direction:column; align-items:center; width:100%; max-width:380px;">
+      <div class="sos-modal-card">
+        <div class="sos-modal-diamond-icon">
+          <span class="sos-modal-diamond-text">SOS</span>
+        </div>
+
+        <div class="sos-modal-red-banner" id="sosModalDangerTitle">
+          Are you in immediate danger?
+        </div>
+
+        <p class="sos-modal-explanation" id="sosModalExplanationText">
+          Pressing <strong>Confirm</strong> will instantly share your real-time GPS location with nearest law enforcement authorities and dispatch local emergency services to your location.
+        </p>
+
+        <div class="sos-modal-box-false-alarms">
+          <div class="sos-modal-box-false-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            <span id="sosModalFalseTitle">False Alarms</span>
+          </div>
+          <div class="sos-modal-box-false-desc" id="sosModalFalseDesc">
+            Misuse of this button or filing false emergency alerts is a punishable offense under local laws.
+          </div>
+        </div>
+
+        <div class="sos-modal-box-stay-safe">
+          <div class="sos-modal-box-safe-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="sosModalSafeTitle">Stay Safe</span>
+          </div>
+          <div class="sos-modal-box-safe-desc" id="sosModalSafeDesc">
+            If it is safe to do so, remain on this screen so emergency dispatchers can track your live movement.
+          </div>
+        </div>
+
+        <button class="btn-sos-modal-confirm" onclick="confirmEmergencySos()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span id="btnSosModalConfirmText">CONFIRM SOS</span>
+        </button>
+
+        <button class="btn-sos-modal-cancel" onclick="closeSosConfirmModal()">
+          <span id="btnSosModalCancelText">CANCEL</span>
+        </button>
+      </div>
+
+      <div class="sos-modal-timer-footer" id="sosModalAutoTimerText">
+        Auto Confirms in 15s
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE CONTAINER -->
+  
+  <!-- ========================================================
+       SCREEN 14: INTERACTIVE AI POLICE CITIZEN CHATBOT MODAL
+  ======================================================== -->
+  <div id="modalChatbot" class="chatbot-modal-overlay">
+    <div class="chatbot-card">
+      <!-- Chat Header -->
+      <div class="chatbot-header">
+        <div class="chatbot-header-left">
+          <div class="chatbot-avatar-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2a2 2 0 0 1 2 2v1a7 7 0 0 1 7 7v3a7 7 0 0 1-7 7v1a2 2 0 0 1-4 0v-1a7 7 0 0 1-7-7v-3a7 7 0 0 1 7-7V4a2 2 0 0 1 2-2z" fill="#000666"/>
+              <circle cx="9" cy="11" r="1.5" fill="#FDC34D"/>
+              <circle cx="15" cy="11" r="1.5" fill="#FDC34D"/>
+            </svg>
+            <div class="chatbot-online-dot"></div>
+          </div>
+          <div>
+            <h3 class="chatbot-header-title" id="chatHeaderTitle">Kovai Kaval AI Assistant</h3>
+            <p class="chatbot-header-status" id="chatHeaderStatus">● Online • 24/7 Police Helpdesk</p>
+          </div>
+        </div>
+
+        <div class="chatbot-header-right">
+          <button class="chatbot-close-btn" style="width: 30px; height: 30px; margin-right: 2px;" onclick="clearChatHistory()" title="Reset Chat">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2">
+              <path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+          </button>
+          <div class="lang-switcher-pill" style="margin-right: 4px;">
+            <button class="lang-btn active" id="chatLangEn" onclick="setAppLanguage('en')">EN</button>
+            <button class="lang-btn" id="chatLangTa" onclick="setAppLanguage('ta')">தமிழ்</button>
+          </div>
+          <button class="chatbot-close-btn" onclick="closeChatbotModal()" title="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Topic Pills (Horizontal Scroll) -->
+      <div class="chatbot-quick-pills" id="chatQuickPills">
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'செயலி பயன்பாடு மற்றும் வழிகாட்டி' : 'How to use this app')">📖 <span id="pillGuide">App Guide</span></button>
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'அவசர SOS 112' : 'Emergency SOS 112')">🚨 <span id="pillSos">Emergency 112</span></button>
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'அருகிலுள்ள காவல் நிலையம்' : 'Nearest Police Station')">📍 <span id="pillStation">Nearest Station</span></button>
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'பெண்கள் இரவு பாதுகாப்பு 1091' : 'Women Safety 1091')">🛡️ <span id="pillWomen">Women Safety 1091</span></button>
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'இணைய மோசடி 1930' : 'Cyber Crime 1930')">💻 <span id="pillCyber">Cyber Fraud 1930</span></button>
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'பூட்டிய வீடு ரோந்து' : 'Locked Home Surveillance')">🏠 <span id="pillLocked">Locked Home</span></button>
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'எஃப்.ஐ.ஆர் & புகார் நிலை' : 'FIR Status Online')">📑 <span id="pillFir">FIR Status</span></button>
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'மூத்த குடிமக்கள் பாதுகாப்பு' : 'Senior Citizen Care')">👴 <span id="pillSenior">Senior Care</span></button>
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'அவசர இரத்த உதவி' : 'Emergency Blood Request')">🩸 <span id="pillBlood">Emergency Blood</span></button>
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'தடையில்லா சான்றிதழ் NOC' : 'Police NOC Certificate')">📜 <span id="pillNoc">Police NOC</span></button>
+        <button class="chat-pill" onclick="sendChatQuick(currentLang === 'ta' ? 'போக்குவரத்து தகவல்' : 'Traffic Diversion Info')">🚦 <span id="pillTraffic">Traffic Updates</span></button>
+      </div>
+
+      <!-- Chat Messages Container -->
+      <div class="chatbot-messages-container" id="chatMessages">
+        <!-- Initial bot greeting -->
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="chat-typing-indicator" id="chatTyping" style="display: none;">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span id="chatTypingText" style="margin-left: 6px; font-size: 11px; color: #64748B; font-weight: 600;">Kovai Police AI is typing...</span>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="chatbot-input-bar">
+        <input type="text" id="chatInput" class="chatbot-text-input" placeholder="Ask police question or type keyword..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+        <button class="chatbot-send-btn" onclick="sendChatMessage()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- ========================================================
+       MODAL: TERMS & CONDITIONS (OFFICIAL CITIZEN POLICE CHARTER)
+  ======================================================== -->
+  <div id="modalTermsConditions" class="legal-modal-overlay">
+    <div class="legal-modal-card">
+      <div class="legal-modal-header">
+        <div class="legal-modal-header-left">
+          <div class="legal-modal-header-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="legal-modal-title" id="termsModalTitle">Terms &amp; Conditions</h3>
+            <p class="legal-modal-sub" id="termsModalSub">Coimbatore City Police • Official Citizen Charter</p>
+          </div>
+        </div>
+        <button class="legal-modal-close-btn" onclick="closeTermsModal()">✕</button>
+      </div>
+
+      <div class="legal-modal-body">
+        <div class="legal-section-card">
+          <div class="legal-section-header-row">
+            <div class="legal-section-pill"></div>
+            <h4 class="legal-section-title" id="termsSec1Title">1. Scope &amp; Official Jurisdiction</h4>
+          </div>
+          <p class="legal-text-p" id="termsSec1Desc">
+            Kovai Kaval is the official emergency dispatch, e-policing, and citizen safety mobile application operated under the direct authority of the Coimbatore City Police Commissionerate, Tamil Nadu Police Department.
+          </p>
+        </div>
+
+        <div class="legal-section-card">
+          <div class="legal-section-header-row">
+            <div class="legal-section-pill"></div>
+            <h4 class="legal-section-title" id="termsSec2Title">2. Authentic Citizen Information</h4>
+          </div>
+          <p class="legal-text-p" id="termsSec2Desc">
+            Citizens must provide accurate and verifiable mobile numbers and identity details during registration. Providing fraudulent identity data or misrepresenting identity is strictly actionable under statutory law.
+          </p>
+        </div>
+
+        <div class="legal-section-card">
+          <div class="legal-section-header-row">
+            <div class="legal-section-pill" style="background:#BA1A1A;"></div>
+            <h4 class="legal-section-title" style="color:#BA1A1A;" id="termsSec3Title">3. Misuse of Emergency Services (SOS / 112)</h4>
+          </div>
+          <p class="legal-text-p" id="termsSec3Desc">
+            The SOS Emergency Beacon transmits real-time GPS coordinates to police patrol dispatchers. Generating false alarms, prank triggers, or hoax emergency requests disrupts vital police response and constitutes a severe cognizable offense under the Indian Penal Code (IPC / BNS) and the Police Act.
+          </p>
+          <div class="legal-highlight-box" id="termsSec3Warn">
+            ⚠️ Warning: All emergency SOS dispatches are digitally logged with GPS coordinates and IP addresses.
+          </div>
+        </div>
+
+        <div class="legal-section-card">
+          <div class="legal-section-header-row">
+            <div class="legal-section-pill"></div>
+            <h4 class="legal-section-title" id="termsSec4Title">4. Online Services &amp; Petitions</h4>
+          </div>
+          <p class="legal-text-p" id="termsSec4Desc">
+            Locked House Surveillance, Lost Property Reports (LPR), Senior Citizen Welfare tracking, and Women Safety escorts are subject to jurisdictional verification by beat officers and local police stations.
+          </p>
+        </div>
+      </div>
+
+      <div class="legal-modal-footer">
+        <button class="legal-accept-btn" onclick="closeTermsModal()" id="btnAcceptTerms">I Understand &amp; Agree</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL: PRIVACY POLICY & DATA PROTECTION
+  ======================================================== -->
+  <div id="modalPrivacyPolicy" class="legal-modal-overlay">
+    <div class="legal-modal-card">
+      <div class="legal-modal-header">
+        <div class="legal-modal-header-left">
+          <div class="legal-modal-header-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="legal-modal-title" id="privacyModalTitle">Privacy Policy</h3>
+            <p class="legal-modal-sub" id="privacyModalSub">Government Data Protection &amp; Security Standards</p>
+          </div>
+        </div>
+        <button class="legal-modal-close-btn" onclick="closePrivacyModal()">✕</button>
+      </div>
+
+      <div class="legal-modal-body">
+        <div class="legal-section-card">
+          <div class="legal-section-header-row">
+            <div class="legal-section-pill"></div>
+            <h4 class="legal-section-title" id="privSec1Title">1. Data Collected &amp; Purpose</h4>
+          </div>
+          <p class="legal-text-p" id="privSec1Desc">
+            We collect registered mobile numbers, full names, residential addresses, and emergency contact details solely for facilitating emergency rescue, citizen verification, and official police dispatch.
+          </p>
+        </div>
+
+        <div class="legal-section-card">
+          <div class="legal-section-header-row">
+            <div class="legal-section-pill"></div>
+            <h4 class="legal-section-title" id="privSec2Title">2. Real-Time Location &amp; GPS Tracking</h4>
+          </div>
+          <p class="legal-text-p" id="privSec2Desc">
+            Precise GPS location is accessed ONLY when the citizen triggers the Emergency SOS button, requests Women Safety Escort, or submits a Locked Home / Incident report to dispatch the nearest beat patrol unit.
+          </p>
+          <div class="legal-highlight-box" id="privSec2Note">
+            🛡️ Privacy Guarantee: Background location is NEVER tracked or monitored outside active emergency requests.
+          </div>
+        </div>
+
+        <div class="legal-section-card">
+          <div class="legal-section-header-row">
+            <div class="legal-section-pill"></div>
+            <h4 class="legal-section-title" id="privSec3Title">3. Data Security &amp; No Commercial Sharing</h4>
+          </div>
+          <p class="legal-text-p" id="privSec3Desc">
+            All user data is encrypted in transit and stored in protected Tamil Nadu State Data Centre (TNSDC) cloud servers. Your personal information is NEVER sold, leased, or shared with commercial entities or advertisers.
+          </p>
+        </div>
+
+        <div class="legal-section-card">
+          <div class="legal-section-header-row">
+            <div class="legal-section-pill"></div>
+            <h4 class="legal-section-title" id="privSec4Title">4. Multi-Agency Emergency Response</h4>
+          </div>
+          <p class="legal-text-p" id="privSec4Desc">
+            In life-threatening situations, emergency dispatch records may be coordinated with 108 Ambulance, Fire &amp; Rescue Services (101), and the State Disaster Management Authority for lifesaving operations.
+          </p>
+        </div>
+      </div>
+
+      <div class="legal-modal-footer">
+        <button class="legal-accept-btn" onclick="closePrivacyModal()" id="btnAcceptPrivacy">Understood &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Server Connection Settings Modal -->
+  <div id="modalServerSettings" class="legal-modal-overlay">
+    <div class="legal-modal-card" style="max-width: 380px;">
+      <div class="legal-modal-header">
+        <div class="legal-modal-header-left">
+          <div class="legal-modal-header-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
+          <div>
+            <h3 class="legal-modal-title">Central Backend Link</h3>
+            <p class="legal-modal-sub">PostgreSQL • 10.67.6.40:5000</p>
+          </div>
+        </div>
+        <button class="legal-modal-close-btn" onclick="closeServerSettingsModal()">&times;</button>
+      </div>
+      <div class="legal-modal-body">
+        <p style="font-size: 12px; color: #475569; margin: 0; line-height: 1.5;">
+          The Citizen App and Admin App communicate with the same central Express API and PostgreSQL database (<code>commissioner_police_db</code>).
+        </p>
+        <div class="service-input-group">
+          <label class="service-input-label">Backend API Base URL *</label>
+          <input type="text" id="inputBackendBaseUrl" class="service-text-input" placeholder="http://10.67.6.40:5000/api/v1" />
+        </div>
+        <div id="serverTestStatusBox" style="font-size: 11.5px; padding: 10px; border-radius: 8px; display: none;"></div>
+        <div style="display: flex; gap: 8px; margin-top: 4px;">
+          <button class="btn-action-secondary" style="flex: 1; padding: 10px; font-size: 12px;" onclick="testBackendConnection()">Test Ping</button>
+          <button class="service-submit-btn" style="flex: 1; padding: 10px; font-size: 12px;" onclick="saveBackendBaseUrl()">Save &amp; Connect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- ========================================================
+       MODAL: RECOVERED PROPERTY DETAILS (PRODUCT POPUP)
+  ======================================================== -->
+  <div id="modalLostProductDetail" class="legal-modal-overlay lf-detail-modal-overlay" onclick="handleLostProductModalBackdrop(event)" style="display: none;">
+    <div class="lf-detail-modal-card">
+      <div class="lf-detail-modal-header">
+        <div class="lf-modal-header-left">
+          <div class="lf-modal-crest-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.5C4 17.02 7.41 22.11 12 23.38C16.59 22.11 20 17.02 20 11.5V5.5L12 2Z" fill="#000666" stroke="#D4AF37" stroke-width="1.8"/><path d="M12 7V17M8 11H16" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="lf-modal-dept-tag" id="lfModalDeptTag">TAMIL NADU POLICE • PROPERTY CUSTODY DESK</div>
+            <h3 class="lf-modal-token-num" id="lfModalTokenTitle">TOKEN</h3>
+          </div>
+        </div>
+        <button class="lf-detail-modal-close" onclick="closeLostPropertyDetail()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="lf-detail-modal-body" id="lfModalBodyContent">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- ========================================================
+       MODAL: CUSTOM APP DIALOG (ALERT / CONFIRM / PROMPT)
+  ======================================================== -->
+  <div id="modalAppDialog" class="app-dialog-overlay" onclick="handleAppDialogBackdrop(event)" style="display: none;">
+    <div class="app-dialog-card" id="appDialogCard">
+      <div class="app-dialog-badge" id="appDialogBadge">
+        <svg id="appDialogIcon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h3 class="app-dialog-title" id="appDialogTitle">Coimbatore City Police</h3>
+      <div class="app-dialog-message" id="appDialogMessage">Notification details</div>
+      
+      <div id="appDialogInputWrap" class="app-dialog-input-wrap" style="display: none;">
+        <input type="text" id="appDialogInput" class="app-dialog-input" placeholder="" />
+      </div>
+
+      <div class="app-dialog-actions" id="appDialogActions">
+        <button type="button" id="btnAppDialogCancel" class="app-dialog-btn-cancel" onclick="closeAppDialog(false)">Cancel</button>
+        <button type="button" id="btnAppDialogConfirm" class="app-dialog-btn-confirm" onclick="closeAppDialog(true)">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastMessage" class="toast-msg"></div>
+
+  <script src="apiClient.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
